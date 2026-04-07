@@ -17,7 +17,7 @@ function LeaveRequestBoard({ requests, actor, onAction, getForwardTargetLabel, e
         render: (row) => (
           <div>
             <p className="record-title">{row.requesterName}</p>
-            <p className="record-meta">{formatRole(row.requesterRole)} • {row.requesterDepartment}</p>
+            <p className="record-meta">{formatRole(row.requesterRole)} ï¿½ {row.requesterDepartment}</p>
           </div>
         )
       },
@@ -33,13 +33,40 @@ function LeaveRequestBoard({ requests, actor, onAction, getForwardTargetLabel, e
       {
         header: 'Action',
         render: (row) => (
-          <button type="button" onClick={() => setSelectedRequest(row)} className="button button--primary">
-            Review
-          </button>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            <button 
+              type="button" 
+              onClick={async () => {
+                await onAction({ leaveId: row.id, actor, action: 'approve', note: '' });
+              }} 
+              className="button button--success"
+              style={{ fontSize: '12px', padding: '6px 12px' }}
+            >
+              Approve
+            </button>
+            <button 
+              type="button" 
+              onClick={async () => {
+                await onAction({ leaveId: row.id, actor, action: 'reject', note: 'Rejected' });
+              }} 
+              className="button button--danger"
+              style={{ fontSize: '12px', padding: '6px 12px' }}
+            >
+              Reject
+            </button>
+            <button 
+              type="button" 
+              onClick={() => setSelectedRequest(row)} 
+              className="button button--primary"
+              style={{ fontSize: '12px', padding: '6px 12px' }}
+            >
+              Review
+            </button>
+          </div>
         )
       }
     ],
-    []
+    [actor, onAction]
   );
 
   const closeModal = () => {
@@ -64,7 +91,7 @@ function LeaveRequestBoard({ requests, actor, onAction, getForwardTargetLabel, e
               <div className="review-card__head">
                 <div>
                   <p className="record-title">{selectedRequest.requesterName}</p>
-                  <p className="record-meta">{formatRole(selectedRequest.requesterRole)} • {selectedRequest.requesterDepartment}</p>
+                  <p className="record-meta">{formatRole(selectedRequest.requesterRole)} ï¿½ {selectedRequest.requesterDepartment}</p>
                 </div>
                 <StatusBadge status={selectedRequest.overallStatus} />
               </div>

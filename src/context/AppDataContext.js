@@ -259,8 +259,8 @@ export function AppDataProvider({ children }) {
                 currentApproverId: nextApprover.id,
                 currentApproverRole: nextApprover.role,
                 currentApproverName: nextApprover.name,
-                history: [...leave.history, historyEntry]
-              };
+              history: [...(Array.isArray(leave.history) ? leave.history : []), historyEntry]
+            };
             }
 
             return {
@@ -269,7 +269,7 @@ export function AppDataProvider({ children }) {
               currentApproverId: null,
               currentApproverRole: null,
               currentApproverName: null,
-              history: [...leave.history, historyEntry]
+              history: [...(Array.isArray(leave.history) ? leave.history : []), historyEntry]
             };
           })
         }));
